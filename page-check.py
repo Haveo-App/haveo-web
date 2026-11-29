@@ -287,6 +287,20 @@ def main():
     if missing_org_desc_terms:
         fails.append(("index.html", "home Organization structured data description missing product fact",
                       ", ".join(missing_org_desc_terms)))
+    # The Organization entity is another source Google can use to understand a
+    # branded result. It carries the same current product promise while
+    # retaining a short, source-backed disambiguation from Hevo Data and
+    # haveoapp.com; unlike a social card, that distinction belongs on this
+    # entity specifically and must not be erased by a future snippet edit.
+    expected_org_description = (
+        "Haveo: Event Prep & Small Talk is a free iPhone app to practice what "
+        "to say before a networking event. Build your intro, rehearse out loud "
+        "and keep a Cheat Sheet handy. Explore 92 guides for iOS. Not Hevo Data "
+        "or haveoapp.com."
+    )
+    if not missing_org_desc_terms and org_desc != expected_org_description:
+        fails.append(("index.html", "home Organization structured data description differs from canonical entity promise",
+                      org_desc))
 
     # Verify Organization contactPoint structured data for local/GBP customer support and trust signals
     try:
