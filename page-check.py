@@ -188,12 +188,25 @@ def main():
 
     desc_match = re.search(r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']', home, re.S | re.I)
     home_desc = html.unescape(desc_match.group(1)).strip() if desc_match else ""
+    # The main branded-query opportunity has impressions but no clicks. Keep the
+    # search snippet answer-first: it names the job (what to say), the moment
+    # (before an event), the concrete mechanics, and that the app is free.
+    # This same promise reaches search, social previews, and structured data;
+    # loose word checks let those surfaces silently drift apart.
+    expected_home_description = (
+        "Haveo is a free iPhone app to practice what to say before a networking "
+        "event. Build your intro, rehearse out loud and keep a Cheat Sheet handy. "
+        "92 guides for iOS."
+    )
     required_home_desc_terms = ("haveo", "networking", "cheat sheet", "92", "ios")
     missing_home_desc_terms = [term for term in required_home_desc_terms
                                if term not in home_desc.lower()]
     if missing_home_desc_terms:
         fails.append(("index.html", "home meta description missing product fact",
                       ", ".join(missing_home_desc_terms)))
+    elif home_desc != expected_home_description:
+        fails.append(("index.html", "home meta description differs from canonical product promise",
+                      home_desc))
 
     og_title_m = re.search(r'<meta\s+property=["\']og:title["\']\s+content=["\'](.*?)["\']', home, re.S | re.I)
     og_title = html.unescape(og_title_m.group(1)).strip() if og_title_m else ""
@@ -219,6 +232,9 @@ def main():
     if missing_og_desc_terms:
         fails.append(("index.html", "home og:description missing product fact",
                       ", ".join(missing_og_desc_terms)))
+    elif og_desc != expected_home_description:
+        fails.append(("index.html", "home og:description differs from canonical product promise",
+                      og_desc))
 
     tw_title_m = re.search(r'<meta\s+name=["\']twitter:title["\']\s+content=["\'](.*?)["\']', home, re.S | re.I)
     tw_title = html.unescape(tw_title_m.group(1)).strip() if tw_title_m else ""
@@ -238,6 +254,9 @@ def main():
     if missing_tw_desc_terms:
         fails.append(("index.html", "home twitter:description missing product fact",
                       ", ".join(missing_tw_desc_terms)))
+    elif tw_desc != expected_home_description:
+        fails.append(("index.html", "home twitter:description differs from canonical product promise",
+                      tw_desc))
 
     ws_desc_m = re.search(r'"@type":\s*"WebSite",.*?"description":\s*"(.*?)"', home, re.S)
     ws_desc = html.unescape(ws_desc_m.group(1)).strip() if ws_desc_m else ""
@@ -246,6 +265,9 @@ def main():
     if missing_ws_desc_terms:
         fails.append(("index.html", "home WebSite structured data description missing product fact",
                       ", ".join(missing_ws_desc_terms)))
+    elif ws_desc != expected_home_description:
+        fails.append(("index.html", "home WebSite structured data description differs from canonical product promise",
+                      ws_desc))
 
     app_desc_m = re.search(r'"@type":\s*"MobileApplication",.*?"description":\s*"(.*?)"', home, re.S)
     app_desc = html.unescape(app_desc_m.group(1)).strip() if app_desc_m else ""
@@ -254,6 +276,9 @@ def main():
     if missing_app_desc_terms:
         fails.append(("index.html", "home MobileApplication structured data description missing product fact",
                       ", ".join(missing_app_desc_terms)))
+    elif app_desc != expected_home_description:
+        fails.append(("index.html", "home MobileApplication structured data description differs from canonical product promise",
+                      app_desc))
 
     org_desc_m = re.search(r'"@type":\s*"Organization",.*?"description":\s*"(.*?)"', home, re.S)
     org_desc = html.unescape(org_desc_m.group(1)).strip() if org_desc_m else ""
