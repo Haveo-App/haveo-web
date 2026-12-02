@@ -700,15 +700,19 @@ def main():
 
     # --- high-impression hub CTR snippet -----------------------------------
     # /networking-for-introverts/ surfaced on branded `haveo` queries (9 impr,
-    # 0 clicks, pos 5.1 on 2026-11-25). Keep its snippet tied to Haveo's free
-    # iPhone prep value so branded and introvert searchers have a reason to click.
-    introverts_path = "networking-for-introverts/index.html"
-    if _os.path.exists(introverts_path):
-        it = open(introverts_path, encoding="utf-8").read()
-        im = re.search(r'<meta name="description" content="(.*?)"', it, re.S)
-        if not im or "haveo" not in im.group(1).lower() or "iphone" not in im.group(1).lower():
-            fails.append((introverts_path, "CTR snippet missing Haveo iPhone prep value",
-                          "meta description must mention Haveo and iPhone"))
+    # 0 clicks, pos 5.1 on 2026-11-25), and /what-to-say-when-you-dont-know-anyone/
+    # is the primary sitelink hub. Keep their snippets tied to Haveo's free
+    # iPhone prep value so branded and intent searchers have a reason to click.
+    for hub_path in (
+        "networking-for-introverts/index.html",
+        "what-to-say-when-you-dont-know-anyone/index.html",
+    ):
+        if _os.path.exists(hub_path):
+            it = open(hub_path, encoding="utf-8").read()
+            im = re.search(r'<meta name="description" content="(.*?)"', it, re.S)
+            if not im or "haveo" not in im.group(1).lower() or "iphone" not in im.group(1).lower():
+                fails.append((hub_path, "CTR snippet missing Haveo iPhone prep value",
+                              "meta description must mention Haveo and iPhone"))
 
     if fails:
         print(f"page-check: {len(fails)} failure(s) across {len(files)} pages\n",
