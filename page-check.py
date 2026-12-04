@@ -705,6 +705,7 @@ def main():
     # iPhone prep value so branded and intent searchers have a reason to click.
     for hub_path in (
         "networking-for-introverts/index.html",
+        "networking-with-social-anxiety/index.html",
         "what-to-say-when-you-dont-know-anyone/index.html",
     ):
         if _os.path.exists(hub_path):
