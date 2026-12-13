@@ -704,6 +704,7 @@ def main():
     # is the primary sitelink hub. Keep their snippets tied to Haveo's free
     # iPhone prep value so branded and intent searchers have a reason to click.
     for hub_path in (
+        "how-to-follow-up-after-a-networking-event/index.html",
         "networking-for-introverts/index.html",
         "networking-with-social-anxiety/index.html",
         "what-to-say-when-you-dont-know-anyone/index.html",
