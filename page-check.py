@@ -707,6 +707,7 @@ def main():
         "how-to-follow-up-after-a-networking-event/index.html",
         "networking-for-introverts/index.html",
         "networking-with-social-anxiety/index.html",
+        "neurodivergent-networking/index.html",
         "what-to-say-when-you-dont-know-anyone/index.html",
     ):
         if _os.path.exists(hub_path):
