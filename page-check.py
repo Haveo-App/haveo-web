@@ -705,6 +705,7 @@ def main():
     # iPhone prep value so branded and intent searchers have a reason to click.
     for hub_path in (
         "how-to-follow-up-after-a-networking-event/index.html",
+        "job-search-networking/index.html",
         "networking-for-introverts/index.html",
         "networking-with-social-anxiety/index.html",
         "neurodivergent-networking/index.html",
